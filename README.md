@@ -36,8 +36,8 @@ brew install yt-dlp ffmpeg
 Clone or download this repository, then make the script executable:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/yt-batch-downloader.git
-cd yt-batch-downloader
+git clone https://github.com/Marc-test/yt-download.git
+cd yt-download
 chmod +x video_download.py
 ```
 
