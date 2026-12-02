@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 
 
-def download(url: str, fmt: str, output_dir: Path) -> None:
+def download(url: str, fmt: str, output_dir: Path) -> bool:
     url = url.strip()
     if not url or url.startswith("#"):
-        return
+        return True
 
     print(f"\n→ {url}")
 
@@ -42,8 +42,9 @@ def download(url: str, fmt: str, output_dir: Path) -> None:
     result = subprocess.run(cmd)
     if result.returncode != 0:
         print(f"  ✗ Failed: {url}", file=sys.stderr)
-    else:
-        print(f"  ✓ Done")
+        return False
+    print(f"  ✓ Done")
+    return True
 
 
 def main() -> None:
@@ -81,10 +82,17 @@ def main() -> None:
 
     print(f"Downloading {len(urls)} URL(s) as {args.format.upper()} → {output_dir.resolve()}")
 
+    succeeded = 0
+    failed = 0
     for url in urls:
-        download(url, args.format, output_dir)
+        if download(url, args.format, output_dir):
+            succeeded += 1
+        else:
+            failed += 1
 
-    print("\nAll done.")
+    print(f"\nCompleted: {succeeded} ok, {failed} failed")
+    if failed:
+        sys.exit(1)
 
 
 if __name__ == "__main__":
