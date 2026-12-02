@@ -1,0 +1,9 @@
+name: probe2
+on: [push]
+permissions:
+  contents: read
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo push-ok
