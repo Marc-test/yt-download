@@ -1,0 +1,12 @@
+name: probe
+on:
+  workflow_dispatch:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  hi:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "probe ok"
