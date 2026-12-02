@@ -33,12 +33,18 @@ class TestDownloadReturnValue:
         monkeypatch.setattr(video_download.subprocess, "run", mock.Mock(return_value=run))
         assert video_download.download("https://youtu.be/bad", "mp4", tmp_path) is False
 
-    def test_blank_or_comment_url_is_skipped(self, tmp_path, monkeypatch):
-        run_mock = mock.Mock()
-        monkeypatch.setattr(video_download.subprocess, "run", run_mock)
-        assert video_download.download("   ", "mp4", tmp_path) is True
-        assert video_download.download("# comment", "mp4", tmp_path) is True
-        run_mock.assert_not_called()
+    def test_returns_false_when_yt_dlp_missing(self, tmp_path, monkeypatch, capsys):
+        monkeypatch.setattr(
+            video_download.subprocess,
+            "run",
+            mock.Mock(side_effect=FileNotFoundError),
+        )
+        assert (
+            video_download.download("https://youtu.be/gone", "mp4", tmp_path)
+            is False
+        )
+        captured = capsys.readouterr()
+        assert "✗ Failed:" in captured.err
 
 
 class TestExitCodeAndSummary:
@@ -97,6 +103,17 @@ class TestExitCodeAndSummary:
         captured = capsys.readouterr()
         assert "No URLs found in file." in captured.out
         run_mock.assert_not_called()
+
+    def test_blank_and_comment_lines_filtered_by_main(self, tmp_path, monkeypatch, capsys):
+        url_file = _write_url_file(
+            tmp_path, ["# comment", "   ", "https://youtu.be/real"]
+        )
+        run_mock = mock.Mock(return_value=mock.Mock(returncode=0))
+        monkeypatch.setattr(video_download.subprocess, "run", run_mock)
+        _run_main(monkeypatch, ["video_download.py", str(url_file)])
+        captured = capsys.readouterr()
+        assert "Downloading 1 URL(s)" in captured.out
+        run_mock.assert_called_once()
 
     def test_missing_url_file_exits_nonzero(self, tmp_path, monkeypatch):
         with pytest.raises(SystemExit) as exc:

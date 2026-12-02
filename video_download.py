@@ -8,8 +8,6 @@ from pathlib import Path
 
 def download(url: str, fmt: str, output_dir: Path) -> bool:
     url = url.strip()
-    if not url or url.startswith("#"):
-        return True
 
     print(f"\n→ {url}")
 
@@ -39,7 +37,11 @@ def download(url: str, fmt: str, output_dir: Path) -> bool:
             url,
         ]
 
-    result = subprocess.run(cmd)
+    try:
+        result = subprocess.run(cmd)
+    except FileNotFoundError:
+        print(f"  ✗ Failed: {url}", file=sys.stderr)
+        return False
     if result.returncode != 0:
         print(f"  ✗ Failed: {url}", file=sys.stderr)
         return False

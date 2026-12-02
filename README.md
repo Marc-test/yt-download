@@ -86,6 +86,8 @@ python3 video_download.py urls.txt --format mp3 --output ~/Music/Downloads
 | `--format` | `mp4` | Output format: `mp3` or `mp4` |
 | `--output` | `.` (current directory) | Destination folder for downloaded files |
 
+After processing, the script prints a summary line (`Completed: X ok, Y failed`) and exits with status `1` if any download failed, or `0` if all downloads succeeded. This makes it safe to use in scripts and CI pipelines.
+
 ---
 
 ## File naming
@@ -119,7 +121,7 @@ Downloading 3 URL(s) as MP3 → /Users/you/Downloads/music
 → https://www.youtube.com/watch?v=ZZZZZZZ
   ✓ Done
 
-All done.
+Completed: 3 ok, 0 failed
 ```
 
 ---
