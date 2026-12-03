@@ -9,17 +9,17 @@ tracker:
 runtime: pi
 agents:
     - name: code
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
     - name: fix
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
     - name: retro
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
     - name: review
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
     - name: triage
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
     - name: prioritize
-      model: gateway/rits/zai-org/glm-5-3
+      model: gateway/rits/deepseek-ai/DeepSeek-V4.1-Flash-1017
 inference:
     gateway:
         url: https://api.enmaas.devshift.net
