@@ -18,6 +18,8 @@ agents:
       model: gateway/rits/zai-org/glm-5-3
     - name: triage
       model: gateway/rits/zai-org/glm-5-3
+    - name: prioritize
+      model: gateway/rits/zai-org/glm-5-3
 inference:
     gateway:
         url: https://api.enmaas.devshift.net
